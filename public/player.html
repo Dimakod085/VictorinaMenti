@@ -10,8 +10,7 @@
 </head>
 <body>
 <div class="mx-auto flex min-h-dvh max-w-[560px] flex-col gap-4 pt-[max(18px,env(safe-area-inset-top))] pr-[max(16px,env(safe-area-inset-right))] pb-[max(18px,env(safe-area-inset-bottom))] pl-[max(16px,env(safe-area-inset-left))]">
-  <div class="flex items-center justify-between gap-3"><img src="logo-nis.png" alt="NIS" class="h-10 w-auto"><div id="lang-slot"></div></div>
-  <div class="flex justify-center empty:hidden"><img id="p-logo" alt="" class="h-9 max-w-[60%] object-contain" hidden></div>
+  <div class="flex items-center justify-between gap-3"><div class="flex min-w-0 items-center"><img id="p-brand" src="logo-nis.png" alt="NIS" class="h-10 w-auto"><img id="p-logo" alt="" class="h-10 max-w-[55vw] object-contain" hidden></div><div id="lang-slot"></div></div>
   <div class="rounded-xl bg-bad px-[0.9em] py-[0.5em] text-[0.9rem] font-extrabold text-white" id="conn" hidden data-i18n="pl.conn"></div>
   <main id="screen" class="flex min-h-0 flex-1 animate-fade flex-col gap-4"></main>
 </div>
@@ -157,7 +156,7 @@ function handleState(st, my) {
 let serverMode = '';
 const infoP = fetch('/api/info').then((r) => r.json()).then((j) => {
   serverMode = j.mode || '';
-  if (j.logo) { const im = document.getElementById('p-logo'); im.src = '/api/logo?v=' + encodeURIComponent(j.logo.v); im.hidden = false; }
+  if (j.logo) { const im = document.getElementById('p-logo'); im.src = '/api/logo?v=' + encodeURIComponent(j.logo.v); im.hidden = false; document.getElementById('p-brand').hidden = true; }
 }).catch(() => {});
 function connect() {
   gen++;

@@ -29,7 +29,7 @@
 </div>
 
 <div id="app" class="relative z-[1] grid h-full grid-rows-[auto_minmax(0,1fr)_auto]" hidden>
-  <header class="flex items-center gap-4 border-b border-line bg-white px-[clamp(16px,2.6vw,44px)] py-2.5"><img src="logo-nis.png" alt="NIS" class="h-[clamp(34px,4.4vh,48px)] w-auto"><span class="h-8 w-px bg-line"></span><div class="leading-tight"><small class="block text-[0.7rem] font-semibold tracking-[0.08em] text-accent uppercase">Beyim Ustaz</small><b class="text-[clamp(16px,1.6vw,22px)] font-extrabold" data-i18n="brand.name"></b></div></header>
+  <header id="hdr" class="flex items-center gap-4 border-b border-line bg-white px-[clamp(16px,2.6vw,44px)] py-2.5"><img id="hdr-logo" src="logo-nis.png" alt="NIS" class="h-[clamp(34px,4.4vh,48px)] w-auto"><span id="hdr-sep" class="h-8 w-px bg-line"></span><div class="leading-tight"><small class="block text-[0.7rem] font-semibold tracking-[0.08em] text-accent uppercase">Beyim Ustaz</small><b class="text-[clamp(16px,1.6vw,22px)] font-extrabold" data-i18n="brand.name"></b></div></header>
   <main id="stage" class="min-h-0 animate-fade overflow-hidden p-[clamp(16px,2.6vw,44px)] max-[820px]:overflow-y-auto"></main>
   <footer id="bar" class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-white px-[clamp(16px,2.6vw,44px)] py-3 text-ink"><div id="bar-left" class="flex min-w-0 items-center gap-3 font-bold"></div><div id="bar-right" class="flex flex-wrap items-center justify-end gap-3"></div></footer>
 </div>
@@ -462,18 +462,18 @@ let chips = new Map();
 views.lobby = {
   enter() {
     stage.innerHTML = `
-      <section class="relative grid h-full grid-cols-[minmax(320px,0.9fr)_1.1fr] gap-[clamp(14px,2vw,28px)] max-[820px]:h-auto max-[820px]:grid-cols-1">
-        <div class="grid min-h-0 content-center justify-items-center gap-[clamp(8px,1.6vh,18px)] rounded-3xl border border-line bg-white p-[clamp(16px,2.2vw,36px)] text-center shadow-card">
+      <section class="relative grid h-full grid-cols-[minmax(320px,0.9fr)_1.1fr] gap-[clamp(14px,2vw,28px)] max-[820px]:h-auto max-[820px]:grid-cols-1 max-[820px]:[&>div]:max-h-none">
+        <div class="min-h-0 overflow-auto rounded-3xl border border-line bg-white p-[clamp(16px,2.2vw,36px)] text-center shadow-card"><div class="flex min-h-full flex-col items-center justify-center gap-[clamp(8px,1.6vh,18px)]">
           <h1 class="m-0 font-display text-[clamp(22px,2.6vw,36px)] leading-[1.12] font-extrabold tracking-tight">${t('lobby.title')}</h1>
           <p class="m-0 text-[clamp(14px,1.3vw,19px)] font-medium text-muted">${t('lobby.lead')}</p>
           <div class="aspect-square w-[min(clamp(180px,22vw,340px),36vh)] rounded-[28px] border-[3px] border-accent bg-white p-[clamp(10px,1.2vw,20px)] shadow-lift [&_svg]:block [&_svg]:size-full [&_path]:fill-brand" id="lb-qr"></div>
           <button class="cursor-pointer rounded-[14px] bg-tint px-[1em] py-[0.45em] text-center text-[clamp(15px,1.7vw,26px)] font-extrabold break-all text-brand" id="lb-url" type="button" title="${t('lobby.urltitle')}"></button>
           <p class="m-0 max-w-[30em] rounded-xl border-2 border-orange bg-[#fff8eb] px-[0.9em] py-[0.6em] text-left text-[clamp(13px,1.1vw,17px)] leading-[1.35] font-semibold text-[#7a4a00]" id="lb-warn" hidden>${t('lobby.warn')}</p>
           <p class="m-0 text-[clamp(14px,1.3vw,19px)] font-semibold text-muted" id="lb-switch" hidden>${t('lobby.switch')}</p>
-        </div>
+        </div></div>
         <div class="flex min-h-0 min-w-0 flex-col gap-4 rounded-3xl border border-line bg-white p-[clamp(16px,2.2vw,36px)] shadow-card">
           <div class="flex items-center gap-4"><h2 class="m-0 font-display text-[clamp(22px,2.6vw,36px)] font-extrabold tracking-tight capitalize" id="lb-word"></h2><b class="rounded-full bg-grad px-[0.8em] py-[0.15em] text-[clamp(16px,1.6vw,24px)] font-extrabold text-white tabular-nums" id="lb-count">0</b></div>
-          <div class="flex min-h-0 flex-1 flex-wrap content-start gap-2.5 overflow-hidden" id="lb-chips"></div>
+          <div class="flex min-h-0 flex-1 flex-wrap content-start gap-2.5 overflow-auto" id="lb-chips"></div>
           <p class="m-0 text-[clamp(14px,1.5vw,20px)] font-semibold text-muted" id="lb-empty">${t('lobby.empty')}</p>
         </div>
       </section>`;
@@ -807,7 +807,9 @@ function paintLogo() {
   const img = $('#host-logo');
   if (!img) return;
   const st = quiz && quiz.settings;
-  if (!st || !st.logo || $('#app').hidden) { img.hidden = true; return; }
+  const hb = (v) => { $('#hdr').hidden = v; };
+  if (!st || !st.logo || $('#app').hidden) { img.hidden = true; hb(false); return; }
+  hb(true);
   if (img.dataset.src !== st.logo) { img.src = st.logo; img.dataset.src = st.logo; }
   const pos = st.logoPos || 'tr';
   const bar = ($('#bar') && $('#bar').offsetHeight) || 60;
