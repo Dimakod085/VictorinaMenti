@@ -6,29 +6,34 @@
 @source "../public/ui.js";
 @source "../public/i18n.js";
 
-/* STEM AI Innovation: лабораторная бумага в клетку, чернильный и синий цвета,
-   оранжевая «искра» для акцентов, подписи моноширинным шрифтом как на приборах. */
+/* Фирменный стиль Beyim Ustaz: бирюзовый градиент, белые карточки с мягкими тенями, шрифт Montserrat. */
 @theme {
-  --color-bg: #eef3fa;
-  --color-grid: #dae4f1;
-  --color-ink: #0a1733;
-  --color-muted: #4a5b78;
-  --color-line: #c5d3e6;
-  --color-blue: #2447ff;
-  --color-orange: #f04e0f;
-  --color-teal: #008f80;
-  --color-pink: #d6307f;
-  --color-good: #0f9d62;
-  --color-good-bg: #d8f5e7;
-  --color-bad: #e0314b;
-  --color-c4: #7a3df5;
-  --color-c5: #0a8fd6;
-  --color-c6: #c47a00;
-  --color-c7: #4a5b78;
+  --color-bg: #f1f5f9;
+  --color-ink: #111111;
+  --color-muted: #5b6673;
+  --color-line: #e5e7eb;
+  --color-brand: #045d60;
+  --color-accent: #18999d;
+  --color-tint: #e7f5f5;
+  --color-teal: #18999d;
+  --color-blue: #4f7cf0;
+  --color-c4: #8b5cf6;
+  --color-orange: #f59e0b;
+  --color-pink: #e0457b;
+  --color-c5: #0ea5e9;
+  --color-c6: #d97706;
+  --color-c7: #5b6673;
+  --color-good: #12a150;
+  --color-good-bg: #dcf5e7;
+  --color-bad: #e5484d;
 
-  --font-display: 'Exo 2', 'Arial Black', system-ui, sans-serif;
-  --font-body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, 'Courier New', monospace;
+  --font-display: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-card: 0 2px 6px rgba(17, 24, 39, 0.05), 0 12px 32px rgba(4, 93, 96, 0.08);
+  --shadow-lift: 0 4px 12px rgba(17, 24, 39, 0.06), 0 24px 60px rgba(4, 93, 96, 0.14);
+  --shadow-btn: 0 8px 20px rgba(4, 93, 96, 0.28);
 
   --animate-pop: pop 0.35s ease;
   --animate-rise: rise 0.45s ease both;
@@ -45,31 +50,24 @@
   html, body { height: 100%; }
   body {
     background-color: var(--color-bg);
-    background-image:
-      linear-gradient(var(--color-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: 32px 32px;
-    background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-body);
     font-weight: 500;
     -webkit-font-smoothing: antialiased;
   }
-  button, input, textarea { font: inherit; color: inherit; }
-  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 2px; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
 
-/* линейка времени: каждая засечка равна одной секунде (число засечек в --n) */
+/* фирменный градиент */
+@utility bg-grad {
+  background-image: linear-gradient(135deg, #045d60 0%, #18999d 100%);
+}
+
+/* линейка времени: тонкая шкала, засечки убраны (число засечек в --n не используется) */
 @utility ruler {
   --n: 20;
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(90deg, transparent 0, transparent calc(100% / var(--n) - 2px), rgba(10, 23, 51, 0.4) calc(100% / var(--n) - 2px), rgba(10, 23, 51, 0.4) calc(100% / var(--n)));
-  }
 }
