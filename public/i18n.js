@@ -4,14 +4,24 @@
 
 const D = {
   ru: {
-    'host.title': 'STEM AI Innovation: ведущий',
-    'player.title': 'STEM AI Innovation',
+    'host.title': 'Beyim Ustaz · Викторина: ведущий',
+    'player.title': 'Beyim Ustaz · Викторина',
     'space': 'Пробел',
     'pts': ['балл', 'балла', 'баллов'],
     'participants': ['участник', 'участника', 'участников'],
     'questions': ['вопрос', 'вопроса', 'вопросов'],
 
     'login.pin': 'Введите PIN ведущего.',
+    'brand.name': 'Викторина',
+    'login.kicker': 'Викторина',
+    'login.h1a': 'Живая викторина',
+    'login.h1b': 'для педагогов и слушателей',
+    'login.lead': 'Задавайте вопросы на большом экране, а участники отвечают с телефонов. Чем быстрее верный ответ, тем больше баллов.',
+    'login.title': 'Вход ведущего',
+    'login.f1': 'Вход по QR-коду', 'login.f1d': 'Участникам не нужна регистрация, достаточно имени и фамилии.',
+    'login.f2': 'Результаты в реальном времени', 'login.f2d': 'Диаграммы, облако слов и открытые ответы на экране.',
+    'login.f3': 'Рейтинг и подиум победителей', 'login.f3d': 'Промежуточный и итоговый рейтинг с анимацией.',
+    'lobby.title': 'Присоединяйтесь с телефона',
     'login.btn': 'Войти',
     'login.bad': 'Неверный PIN',
 
@@ -212,14 +222,24 @@ const D = {
   },
 
   kk: {
-    'host.title': 'STEM AI Innovation: жүргізуші',
-    'player.title': 'STEM AI Innovation',
+    'host.title': 'Beyim Ustaz · Викторина: жүргізуші',
+    'player.title': 'Beyim Ustaz · Викторина',
     'space': 'Бос орын',
     'pts': 'балл',
     'participants': 'қатысушы',
     'questions': 'сұрақ',
 
     'login.pin': 'Жүргізушінің PIN кодын енгізіңіз.',
+    'brand.name': 'Викторина',
+    'login.kicker': 'Викторина',
+    'login.h1a': 'Тірі викторина',
+    'login.h1b': 'педагогтер мен тыңдаушыларға арналған',
+    'login.lead': 'Сұрақтарды үлкен экраннан қойыңыз, ал қатысушылар телефондарынан жауап береді. Дұрыс жауап қаншалықты жылдам болса, ұпай соғұрлым көп.',
+    'login.title': 'Жүргізушінің кіруі',
+    'login.f1': 'QR-код арқылы кіру', 'login.f1d': 'Қатысушыларға тіркелу қажет емес, аты-жөнін енгізу жеткілікті.',
+    'login.f2': 'Нәтижелер нақты уақытта', 'login.f2d': 'Диаграммалар, сөздер бұлты және ашық жауаптар экранда.',
+    'login.f3': 'Рейтинг және жеңімпаздар тұғыры', 'login.f3d': 'Аралық және қорытынды рейтинг анимациямен.',
+    'lobby.title': 'Телефоннан қосылыңыз',
     'login.btn': 'Кіру',
     'login.bad': 'PIN қате',
 
@@ -463,7 +483,7 @@ function apply(root) {
 // переключатель «ҚАЗ | РУС»; dark = светлая кнопка на тёмной панели
 function switcher(onChange, dark) {
   const w = document.createElement('div');
-  w.className = 'inline-flex overflow-hidden rounded-[10px] border-2 border-current font-mono text-[0.8rem] font-bold';
+  w.className = 'inline-flex overflow-hidden rounded-xl border-2 border-accent text-[0.8rem] font-bold';
   w.setAttribute('role', 'group');
   w.setAttribute('aria-label', 'Тіл / Язык');
   [['kk', 'ҚАЗ'], ['ru', 'РУС']].forEach(([l, label]) => {
@@ -471,7 +491,7 @@ function switcher(onChange, dark) {
     b.type = 'button';
     b.textContent = label;
     const on = lang === l;
-    b.className = 'cursor-pointer px-[0.7em] py-[0.45em] tracking-[0.06em] ' + (on ? (dark ? 'bg-white text-ink' : 'bg-ink text-white') : 'bg-transparent');
+    b.className = 'cursor-pointer px-[0.7em] py-[0.45em] tracking-[0.06em] ' + (on ? 'bg-grad text-white' : 'bg-white text-brand');
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.onclick = () => { if (lang === l) return; setLang(l); if (onChange) onChange(l); };
     w.append(b);

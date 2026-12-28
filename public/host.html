@@ -9,20 +9,29 @@
 </head>
 <body>
 
-<div id="login" class="grid h-full place-items-center p-5" hidden>
-  <form id="login-form" class="grid w-[min(420px,100%)] gap-3.5 rounded-[20px] border-2 border-ink bg-white p-7 shadow-[6px_6px_0_var(--color-ink)]">
-    <h1 class="font-display text-2xl leading-[1.12] font-bold">STEM AI Innovation</h1>
-    <p class="m-0 text-muted" data-i18n="login.pin"></p>
-    <input id="pin" class="rounded-xl border-2 border-line bg-white px-[0.9em] py-[0.7em] text-ink placeholder:text-[#8c9ab3] focus:border-blue focus:outline-none" type="password" autocomplete="current-password" placeholder="PIN" required>
-    <div class="min-h-[1.3em] font-extrabold text-bad" id="login-err"></div>
-    <button data-btn="primary" type="submit" data-i18n="login.btn"></button>
-    <div id="login-lang" class="mt-3.5 text-ink"></div>
-  </form>
+<div id="login" class="relative grid h-full place-items-center overflow-auto bg-[linear-gradient(120deg,#e3f4f3_0%,#eaf1fb_100%)] p-[clamp(12px,2vw,28px)]" hidden>
+  <div class="relative grid min-h-[min(100%,820px)] w-full max-w-[1500px] grid-cols-[1.1fr_0.9fr] items-center gap-10 overflow-hidden rounded-[32px] border border-white bg-white/55 px-[clamp(20px,5.5vw,90px)] py-10 max-[900px]:grid-cols-1">
+    <div class="relative z-[1] max-[900px]:hidden">
+      <span class="mb-5 inline-flex items-center gap-2 rounded-full bg-tint px-[1.1em] py-[0.5em] text-[0.95rem] font-bold text-brand"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Beyim Ustaz · <span data-i18n="login.kicker"></span></span>
+      <h1 class="font-display text-[clamp(32px,3.6vw,54px)] leading-[1.1] font-extrabold tracking-tight"><span class="text-accent" data-i18n="login.h1a"></span><br><span data-i18n="login.h1b"></span></h1>
+      <p class="mt-5 mb-8 max-w-[34em] text-[clamp(15px,1.25vw,20px)] leading-[1.55] font-medium text-muted" data-i18n="login.lead"></p>
+      <div class="grid gap-5" id="login-feats"></div>
+    </div>
+    <form id="login-form" class="relative z-[1] grid w-[min(520px,100%)] gap-3.5 justify-self-end rounded-[28px] bg-white p-[clamp(22px,3vw,44px)] shadow-lift max-[900px]:justify-self-center">
+      <div class="mb-2 flex items-center justify-between gap-3"><img src="logo-nis.png" alt="NIS" class="h-[clamp(40px,4vw,54px)] w-auto"><div id="login-lang" class="text-ink"></div></div>
+      <h2 class="m-0 font-display text-[clamp(24px,2.2vw,32px)] leading-[1.12] font-extrabold tracking-tight" data-i18n="login.title"></h2>
+      <p class="m-0 font-medium text-muted" data-i18n="login.pin"></p>
+      <input id="pin" class="h-[60px] rounded-xl border-2 border-accent bg-white px-[1em] text-[1.3rem] font-semibold text-ink shadow-[0_0_0_5px_rgba(24,153,157,0.14)] placeholder:text-[#94a0ae] focus:outline-none" type="password" autocomplete="current-password" placeholder="PIN" required>
+      <div class="min-h-[1.3em] font-bold text-bad" id="login-err"></div>
+      <button data-btn="primary" type="submit" data-i18n="login.btn"></button>
+    </form>
+  </div>
 </div>
 
-<div id="app" class="relative z-[1] grid h-full grid-rows-[minmax(0,1fr)_auto]" hidden>
+<div id="app" class="relative z-[1] grid h-full grid-rows-[auto_minmax(0,1fr)_auto]" hidden>
+  <header class="flex items-center gap-4 border-b border-line bg-white px-[clamp(16px,2.6vw,44px)] py-2.5"><img src="logo-nis.png" alt="NIS" class="h-[clamp(34px,4.4vh,48px)] w-auto"><span class="h-8 w-px bg-line"></span><div class="leading-tight"><small class="block text-[0.7rem] font-semibold tracking-[0.08em] text-accent uppercase">Beyim Ustaz</small><b class="text-[clamp(16px,1.6vw,22px)] font-extrabold" data-i18n="brand.name"></b></div></header>
   <main id="stage" class="min-h-0 animate-fade overflow-hidden p-[clamp(16px,2.6vw,44px)] max-[820px]:overflow-y-auto"></main>
-  <footer id="bar" class="flex flex-wrap items-center justify-between gap-3 bg-ink px-[clamp(16px,2.6vw,44px)] py-2.5 text-white"><div id="bar-left" class="flex min-w-0 items-center gap-3 font-bold"></div><div id="bar-right" class="flex flex-wrap items-center justify-end gap-3"></div></footer>
+  <footer id="bar" class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-white px-[clamp(16px,2.6vw,44px)] py-3 text-ink"><div id="bar-left" class="flex min-w-0 items-center gap-3 font-bold"></div><div id="bar-right" class="flex flex-wrap items-center justify-end gap-3"></div></footer>
 </div>
 <img id="host-logo" alt="" class="pointer-events-none fixed z-[6] w-auto max-w-[40vw] object-contain" hidden>
 <canvas id="net" class="pointer-events-none fixed inset-0 z-0 size-full opacity-0 transition-opacity duration-[800ms] data-[on]:opacity-100"></canvas>
@@ -46,18 +55,18 @@ function h(tag, cls, text) {
 }
 const DOT = 'size-2.5 shrink-0 rounded-full ';
 const STAGE = 'min-h-0 animate-fade p-[clamp(16px,2.6vw,44px)] ';
-const OPT = 'group/opt relative flex animate-rise items-center gap-[0.7em] overflow-hidden rounded-[18px] border-[3px] border-ink bg-white px-[clamp(14px,1.8vw,28px)] py-[clamp(12px,2vh,26px)] ' +
-  'min-h-[calc(clamp(64px,12.5vh,140px)*var(--fs))] text-[length:calc(clamp(17px,2.2vw,34px)*var(--fs))] font-extrabold text-ink shadow-[0_6px_0_var(--color-ink)] ' +
+const OPT = 'group/opt relative flex animate-rise items-center gap-[0.7em] overflow-hidden rounded-[20px] border-2 border-line bg-white px-[clamp(14px,1.8vw,28px)] py-[clamp(12px,2vh,26px)] ' +
+  'min-h-[calc(clamp(64px,12.5vh,140px)*var(--fs))] text-[length:calc(clamp(17px,2.1vw,32px)*var(--fs))] font-bold text-ink shadow-card ' +
   'transition-[opacity,translate,background-color,border-color,box-shadow] duration-[400ms] last:odd:col-span-full ' +
-  'data-[r=wrong]:opacity-40 data-[r=correct]:-translate-y-0.5 data-[r=correct]:border-good data-[r=correct]:bg-good-bg data-[r=correct]:shadow-[0_6px_0_var(--color-good)]';
-const PBLOCK = { 1: 'bg-orange [--h:32vh]', 2: 'bg-blue [--h:24vh]', 3: 'bg-teal [--h:17vh]' };
+  'data-[r=wrong]:opacity-40 data-[r=correct]:-translate-y-0.5 data-[r=correct]:border-good data-[r=correct]:bg-good-bg data-[r=correct]:shadow-card';
+const PBLOCK = { 1: 'bg-white !text-brand [--h:32vh]', 2: 'bg-white/20 [--h:24vh]', 3: 'bg-white/20 [--h:17vh]' };
 const LET = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 const MAXOPT = 8;
 const QTYPES = ['choice', 'text', 'poll', 'scale', 'cloud', 'open'];
 const TGROUPS = [['quiz', ['choice', 'text']], ['live', ['poll', 'scale', 'cloud', 'open']]];
 const GLYPH = { choice: 'A·B', text: 'Aa', poll: '▥', scale: '1–5', cloud: '☁', open: '✎' };
 const TCOL = { choice: 'bg-blue', text: 'bg-orange', poll: 'bg-teal', scale: 'bg-pink', cloud: 'bg-c4', open: 'bg-c5' };
-const CLOUD = ['text-blue', 'text-orange', 'text-teal', 'text-pink', 'text-c4', 'text-c5'];
+const CLOUD = ['text-brand', 'text-accent', 'text-blue', 'text-c4', 'text-orange', 'text-pink'];
 const hasOpts = (ty) => ty === 'choice' || ty === 'poll';
 const isScored = (ty) => ty === 'choice' || ty === 'text';
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,7 +101,7 @@ function plural(n, a, b, c) {
   return c;
 }
 function toast(msg) {
-  const t = h('div', 'fixed bottom-[84px] left-1/2 z-40 max-w-[92vw] -translate-x-1/2 animate-rise rounded-xl bg-ink px-[1.2em] py-[0.7em] font-extrabold text-white shadow-[0_10px_30px_rgba(0,0,0,0.3)]', msg);
+  const t = h('div', 'fixed bottom-[84px] left-1/2 z-40 max-w-[92vw] -translate-x-1/2 animate-rise rounded-xl bg-ink px-[1.2em] py-[0.7em] font-extrabold text-white shadow-lift', msg);
   document.body.append(t);
   setTimeout(() => t.remove(), 3500);
 }
@@ -109,8 +118,8 @@ async function api(path, body) {
   });
   let j = {};
   try { j = await r.json(); } catch (e) { /* пусто */ }
-  if (r.status === 401) { logout(); throw new Error(errMsg(j) || t('err.bad_pin')); }
-  if (!r.ok) throw new Error(errMsg(j) || ('HTTP ' + r.status));
+  if (r.status === 401) { if (!$('#login-form') || $('#login').hidden) logout(); const e = new Error(errMsg(j) || t('err.bad_pin')); e.status = 401; throw e; }
+  if (!r.ok) { const e = new Error(errMsg(j) || ('HTTP ' + r.status)); e.status = r.status; throw e; }
   return j;
 }
 
@@ -130,6 +139,25 @@ function logout() {
 
 /* ---------- вход ---------- */
 
+const FEAT_ICON = {
+  phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V6"/><path d="M17 16v-8"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+};
+function paintFeats() {
+  const box = $('#login-feats');
+  if (!box) return;
+  box.replaceChildren();
+  [['phone', 1], ['chart', 2], ['trophy', 3]].forEach(([ic, n]) => {
+    const row = h('div', 'flex items-start gap-4');
+    const tile = h('span', 'grid size-[52px] shrink-0 place-items-center rounded-[14px] bg-white text-accent shadow-card');
+    tile.innerHTML = '<svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + FEAT_ICON[ic] + '</svg>';
+    const tx = h('div');
+    tx.append(h('b', 'block text-[1.05rem] font-bold', t('login.f' + n)), h('span', 'text-[0.92rem] font-medium text-muted', t('login.f' + n + 'd')));
+    row.append(tile, tx);
+    box.append(row);
+  });
+}
 function showLogin() {
   $('#login').hidden = false;
   $('#app').hidden = true;
@@ -144,7 +172,7 @@ $('#login-form').addEventListener('submit', async (e) => {
     try { sessionStorage.setItem('pin', PIN); } catch (er) { /* ignore */ }
     startApp();
   } catch (er) {
-    $('#login-err').textContent = t('login.bad');
+    $('#login-err').textContent = (er && er.status && er.status !== 401) ? er.message : t('login.bad');
   }
 });
 
@@ -159,8 +187,9 @@ async function boot() {
   document.title = t('host.title');
   I18N.apply();
   document.querySelectorAll('[data-btn]').forEach((b) => { b.className = U.btn(b.dataset.btn); });
-  const paintLoginLang = () => $('#login-lang').replaceChildren(I18N.switcher(() => { document.title = t('host.title'); I18N.apply(); paintLoginLang(); }));
+  const paintLoginLang = () => $('#login-lang').replaceChildren(I18N.switcher(() => { document.title = t('host.title'); I18N.apply(); paintLoginLang(); paintFeats(); }));
   paintLoginLang();
+  paintFeats();
   try { info = await (await fetch('/api/info')).json(); } catch (e) { /* ignore */ }
   if (PIN) {
     try { quiz = await api('/api/host/quiz'); startApp(); return; } catch (e) { /* покажем вход */ }
@@ -266,10 +295,6 @@ function renderBar() {
   const R = $('#bar-right');
   L.replaceChildren();
   R.replaceChildren();
-  const brand = h('span', U.brand);
-  brand.innerHTML = '<svg class="size-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M5 18 12 5l7 13M5 18h14"/></g><circle cx="12" cy="5" r="2.6" fill="#f04e0f"/><circle cx="5" cy="18" r="2.6" fill="#7c93ff"/><circle cx="19" cy="18" r="2.6" fill="#35d6c2"/></svg>';
-  brand.append('STEM · AI · Innovation');
-  L.append(brand, h('span', 'h-5 w-px shrink-0 bg-white/30'));
   const dot = h('span', DOT + (connected ? 'bg-[#35d68f]' : 'bg-bad'));
   dot.id = 'bar-dot';
   dot.title = t('bar.link');
@@ -280,7 +305,7 @@ function renderBar() {
 
   function btn(label, fn, cls, key) {
     const b = h('button', barCls(cls), label);
-    if (key) b.append(h('kbd', 'ml-[0.5em] rounded-md bg-white/30 px-[0.45em] py-[0.05em] font-mono text-[0.78em] font-bold', key));
+    if (key) b.append(h('kbd', 'ml-[0.6em] rounded-md bg-white/25 px-[0.5em] py-[0.05em] text-[0.78em] font-bold', key));
     b.type = 'button';
     b.onclick = fn;
     R.append(b);
@@ -412,14 +437,14 @@ function startNet() {
         const a = nodes[i], b = nodes[j];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < L) {
-          ctx.strokeStyle = 'rgba(36,71,255,' + (0.22 * (1 - d / L)).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(24,153,157,' + (0.14 * (1 - d / L)).toFixed(3) + ')';
           ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
     }
     for (const n of nodes) {
-      ctx.fillStyle = n.hot ? 'rgba(240,78,15,0.55)' : 'rgba(36,71,255,0.35)';
+      ctx.fillStyle = n.hot ? 'rgba(4,93,96,0.3)' : 'rgba(24,153,157,0.22)';
       ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.2832); ctx.fill();
     }
     if (!REDUCED) netRaf = requestAnimationFrame(frame);
@@ -437,20 +462,19 @@ let chips = new Map();
 views.lobby = {
   enter() {
     stage.innerHTML = `
-      <section class="relative grid h-full grid-cols-[minmax(300px,0.95fr)_1.05fr] items-center gap-[4vw] max-[820px]:h-auto max-[820px]:grid-cols-1">
-        <div class="grid justify-items-start gap-[clamp(12px,2vh,24px)]">
-          <p class="m-0 font-mono text-[clamp(12px,1.3vw,18px)] font-bold tracking-[0.16em] text-orange uppercase">${t('lobby.eyebrow')}</p>
-          <h1 class="font-display text-[clamp(34px,5vw,80px)] leading-[1.02] font-bold">STEM <span class="text-blue">AI</span> Innovation</h1>
-          <p class="m-0 text-[clamp(15px,1.7vw,24px)] font-bold text-muted">${t('lobby.lead')}</p>
-          <div class="aspect-square w-[min(clamp(190px,23vw,360px),38vh)] rounded-[20px] border-2 border-ink bg-white p-[clamp(10px,1.2vw,18px)] shadow-[6px_6px_0_var(--color-ink)] [&_svg]:block [&_svg]:size-full" id="lb-qr"></div>
-          <button class="cursor-pointer rounded-xl border-2 border-ink bg-white px-[0.8em] py-[0.5em] text-left font-mono text-[clamp(14px,1.6vw,24px)] font-bold break-all text-ink shadow-[0_3px_0_var(--color-ink)]" id="lb-url" type="button" title="${t('lobby.urltitle')}"></button>
-          <p class="m-0 max-w-[30em] rounded-xl border-2 border-orange bg-[#fff3e8] px-[0.9em] py-[0.6em] text-[clamp(13px,1.1vw,17px)] leading-[1.35] font-bold text-[#7a2a00]" id="lb-warn" hidden>${t('lobby.warn')}</p>
-          <p class="m-0 text-[clamp(15px,1.7vw,24px)] font-bold text-muted" id="lb-switch" hidden>${t('lobby.switch')}</p>
+      <section class="relative grid h-full grid-cols-[minmax(320px,0.9fr)_1.1fr] gap-[clamp(14px,2vw,28px)] max-[820px]:h-auto max-[820px]:grid-cols-1">
+        <div class="grid min-h-0 content-center justify-items-center gap-[clamp(8px,1.6vh,18px)] rounded-3xl border border-line bg-white p-[clamp(16px,2.2vw,36px)] text-center shadow-card">
+          <h1 class="m-0 font-display text-[clamp(22px,2.6vw,36px)] leading-[1.12] font-extrabold tracking-tight">${t('lobby.title')}</h1>
+          <p class="m-0 text-[clamp(14px,1.3vw,19px)] font-medium text-muted">${t('lobby.lead')}</p>
+          <div class="aspect-square w-[min(clamp(180px,22vw,340px),36vh)] rounded-[28px] border-[3px] border-accent bg-white p-[clamp(10px,1.2vw,20px)] shadow-lift [&_svg]:block [&_svg]:size-full [&_path]:fill-brand" id="lb-qr"></div>
+          <button class="cursor-pointer rounded-[14px] bg-tint px-[1em] py-[0.45em] text-center text-[clamp(15px,1.7vw,26px)] font-extrabold break-all text-brand" id="lb-url" type="button" title="${t('lobby.urltitle')}"></button>
+          <p class="m-0 max-w-[30em] rounded-xl border-2 border-orange bg-[#fff8eb] px-[0.9em] py-[0.6em] text-left text-[clamp(13px,1.1vw,17px)] leading-[1.35] font-semibold text-[#7a4a00]" id="lb-warn" hidden>${t('lobby.warn')}</p>
+          <p class="m-0 text-[clamp(14px,1.3vw,19px)] font-semibold text-muted" id="lb-switch" hidden>${t('lobby.switch')}</p>
         </div>
-        <div class="grid min-w-0 content-center gap-4">
-          <div class="flex items-baseline gap-[0.5em]"><b class="font-display text-[clamp(56px,9vw,140px)] leading-none font-bold text-orange tabular-nums" id="lb-count">0</b><span class="text-[clamp(16px,2vw,30px)] font-extrabold" id="lb-word"></span></div>
-          <div class="flex max-h-[54vh] flex-wrap content-start gap-2.5 overflow-hidden" id="lb-chips"></div>
-          <p class="m-0 text-[clamp(15px,1.7vw,22px)] font-bold text-muted" id="lb-empty">${t('lobby.empty')}</p>
+        <div class="flex min-h-0 min-w-0 flex-col gap-4 rounded-3xl border border-line bg-white p-[clamp(16px,2.2vw,36px)] shadow-card">
+          <div class="flex items-center gap-4"><h2 class="m-0 font-display text-[clamp(22px,2.6vw,36px)] font-extrabold tracking-tight capitalize" id="lb-word"></h2><b class="rounded-full bg-grad px-[0.8em] py-[0.15em] text-[clamp(16px,1.6vw,24px)] font-extrabold text-white tabular-nums" id="lb-count">0</b></div>
+          <div class="flex min-h-0 flex-1 flex-wrap content-start gap-2.5 overflow-hidden" id="lb-chips"></div>
+          <p class="m-0 text-[clamp(14px,1.5vw,20px)] font-semibold text-muted" id="lb-empty">${t('lobby.empty')}</p>
         </div>
       </section>`;
     chips = new Map();
@@ -470,8 +494,9 @@ views.lobby = {
     for (const [id, el] of chips) if (!ids.has(id)) { el.remove(); chips.delete(id); }
     for (const p of list) {
       if (chips.has(p.id)) continue;
-      const c = h('span', 'group inline-flex max-w-full animate-pop items-center gap-[0.4em] rounded-full border-2 border-ink bg-white py-[0.35em] pr-[0.5em] pl-4 text-[clamp(14px,1.6vw,24px)] font-extrabold');
-      c.append(h('span', 'truncate', p.name));
+      const c = h('span', 'group inline-flex max-w-full animate-pop items-center gap-[0.5em] rounded-full bg-bg py-[0.3em] pr-[0.6em] pl-[0.3em] text-[clamp(14px,1.5vw,22px)] font-semibold');
+      const av = h('span', 'grid size-[1.9em] shrink-0 place-items-center rounded-full text-[0.68em] font-extrabold text-white ' + U.optBg[[...p.name].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 8], p.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase());
+      c.append(av, h('span', 'truncate', p.name));
       const x = h('button', 'size-[1.4em] cursor-pointer rounded-full bg-transparent leading-none font-extrabold text-ink opacity-0 group-hover:bg-ink/10 group-hover:opacity-100 focus-visible:bg-ink/10 focus-visible:opacity-100', '×');
       x.type = 'button';
       x.title = t('kick');
@@ -563,9 +588,9 @@ function renderEditor() {
 
   quiz.questions.forEach((q, qi) => {
     ensureQ(q);
-    const card = h('div', 'grid animate-rise gap-3 rounded-[18px] border-2 border-ink bg-white p-[18px] shadow-[0_4px_0_var(--color-ink)]');
+    const card = h('div', 'grid animate-rise gap-3 rounded-[18px] border border-line bg-white p-[18px] shadow-card');
     const head = h('div', 'flex flex-wrap items-center gap-2');
-    head.append(h('span', 'font-mono font-bold tracking-[0.06em] text-orange uppercase', t('ed.qn', { n: qi + 1 })));
+    head.append(h('span', 'font-mono font-bold tracking-[0.06em] text-accent uppercase', t('ed.qn', { n: qi + 1 })));
     head.append(h('span', 'grid h-[2.1em] min-w-[3em] place-items-center rounded-[10px] px-[0.4em] font-display text-[0.8rem] font-bold text-white ' + TCOL[q.type], GLYPH[q.type]));
     const sel = h('select', U.field + ' cursor-pointer px-[0.6em] py-[0.4em] font-bold');
     sel.id = 'ty-' + qi;
@@ -686,7 +711,7 @@ function addQuestion(type) {
 function openTypePicker() {
   const m = h('div', 'fixed inset-0 z-20 grid place-items-center bg-ink/60 p-4');
   m.id = 'type-picker';
-  const box = h('div', 'grid max-h-[94vh] w-[min(880px,100%)] gap-4 overflow-auto rounded-[20px] border-2 border-ink bg-white p-5');
+  const box = h('div', 'grid max-h-[94vh] w-[min(880px,100%)] gap-4 overflow-auto rounded-[20px] border border-line bg-white p-5');
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-labelledby', 'tp-t');
@@ -695,10 +720,10 @@ function openTypePicker() {
   box.append(ttl, h('p', 'm-0 font-bold text-muted', t('ed.pickSub')));
   const close = () => m.remove();
   TGROUPS.forEach(([g, list]) => {
-    box.append(h('h4', 'm-0 mt-1 font-mono text-[0.85rem] font-bold tracking-[0.1em] text-orange uppercase', t('ed.group.' + g)));
+    box.append(h('h4', 'm-0 mt-1 font-mono text-[0.85rem] font-bold tracking-[0.1em] text-accent uppercase', t('ed.group.' + g)));
     const grid = h('div', 'grid grid-cols-2 gap-3 max-[640px]:grid-cols-1');
     list.forEach((ty) => {
-      const b = h('button', 'flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-ink bg-white p-3.5 text-left shadow-[0_3px_0_var(--color-ink)] transition duration-100 hover:bg-[#f3f7ff] active:translate-y-[3px] active:shadow-[0_0_0_var(--color-ink)]');
+      const b = h('button', 'flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-white p-3.5 text-left shadow-card transition duration-100 hover:bg-[#f3f7ff] active:translate-y-[3px] active:shadow-card');
       b.type = 'button';
       b.dataset.type = ty;
       const ic = h('span', 'grid size-12 shrink-0 place-items-center rounded-xl font-display text-[0.95rem] font-bold text-white ' + TCOL[ty], GLYPH[ty]);
@@ -743,7 +768,7 @@ function parseBulk(t) {
 
 function openImport() {
   const m = h('div', 'fixed inset-0 z-20 grid place-items-center bg-ink/60 p-4');
-  m.innerHTML = `<div class="grid max-h-[94vh] w-[min(720px,100%)] gap-3 overflow-auto rounded-[20px] border-2 border-ink bg-white p-5" role="dialog" aria-modal="true" aria-labelledby="im-t">
+  m.innerHTML = `<div class="grid max-h-[94vh] w-[min(720px,100%)] gap-3 overflow-auto rounded-[20px] border border-line bg-white p-5" role="dialog" aria-modal="true" aria-labelledby="im-t">
     <h3 class="font-display font-bold leading-[1.12]" id="im-t">${t('imp.title')}</h3>
     <p class="m-0 opacity-85">${t('imp.help')}</p>
     <pre class="m-0 rounded-[10px] bg-bg px-3 py-2.5 font-mono text-[0.85rem] whitespace-pre-wrap"></pre>
@@ -897,7 +922,7 @@ function renderSettings() {
     pg.append(h('span', 'text-[0.9rem] font-bold text-muted', t('set.pos')));
     const grid = h('div', 'grid w-[168px] grid-cols-3 gap-1.5');
     POS.forEach(([k, ar]) => {
-      const b = h('button', U.btn('default', 'sm') + ' justify-center data-[on]:border-orange data-[on]:bg-orange data-[on]:text-white', ar);
+      const b = h('button', U.btn('default', 'sm') + ' justify-center data-[on]:border-transparent data-[on]:bg-grad data-[on]:text-white', ar);
       b.type = 'button'; b.id = 'lg-pos-' + k;
       b.title = t('set.pos.' + k);
       b.setAttribute('aria-label', t('set.pos.' + k));
@@ -909,7 +934,7 @@ function renderSettings() {
     const sg = h('div', 'grid gap-1.5');
     sg.append(h('span', 'text-[0.9rem] font-bold text-muted', t('set.size')));
     const sr = h('div', 'flex items-center gap-2');
-    const range = h('input', 'min-w-0 flex-1 accent-orange'); range.type = 'range'; range.min = 3; range.max = 30; range.step = 1; range.id = 'lg-size'; range.value = st.logoSize;
+    const range = h('input', 'min-w-0 flex-1 accent-accent'); range.type = 'range'; range.min = 3; range.max = 30; range.step = 1; range.id = 'lg-size'; range.value = st.logoSize;
     const val = h('b', 'w-[3.2em] text-right font-mono tabular-nums', st.logoSize + '');
     const setSize = (v) => { v = Math.min(30, Math.max(3, v)); st.logoSize = v; range.value = v; val.textContent = v; paintLogo(); scheduleSave(); };
     const minus = h('button', U.btn('default', 'sm'), '−'); minus.type = 'button'; minus.id = 'lg-minus'; minus.title = t('set.smaller'); minus.setAttribute('aria-label', t('set.smaller'));
@@ -953,8 +978,8 @@ views.editor = {
           <h1 class="font-display text-[clamp(22px,3vw,36px)] leading-[1.12] font-bold">${t('ed.title')}</h1>
           <p class="mt-[0.5em] font-bold text-muted">${t('ed.hint')}</p>
         </div>
-        <label class="flex items-center gap-2.5 font-bold"><input class="size-[1.2em] accent-blue" type="checkbox" id="ed-auto"> ${t('ed.auto')}</label>
-        <section class="grid gap-3.5 rounded-[18px] border-2 border-ink bg-white p-[18px] shadow-[0_4px_0_var(--color-ink)]" id="set-box"></section>
+        <label class="flex items-center gap-2.5 font-bold"><input class="size-[1.2em] accent-accent" type="checkbox" id="ed-auto"> ${t('ed.auto')}</label>
+        <section class="grid gap-3.5 rounded-[18px] border border-line bg-white p-[18px] shadow-card" id="set-box"></section>
         <div class="rounded-xl border-2 border-bad bg-[#ffe3e7] px-4 py-[0.7em] font-extrabold text-bad" id="ed-err" hidden></div>
         <div id="ed-list" class="grid gap-3.5"></div>
         <button class="${U.btn('default')}" type="button" id="ed-add">${t('ed.add')}</button>
@@ -977,13 +1002,16 @@ views.q = {
     stage.innerHTML = `
       <section class="group/root grid h-full grid-rows-[auto_auto_1fr_auto] gap-[clamp(12px,2.2vh,30px)] [--fs:1] [&[data-measuring]]:animate-none! [&[data-measuring]_*]:animate-none!" id="q-sec-root">
         <div class="flex items-center justify-between gap-3">
-          <span class="rounded-full border-2 border-ink bg-white px-4 py-[0.3em] font-mono text-[clamp(13px,1.4vw,21px)] font-bold" id="q-num"></span>
-          <span class="rounded-full border-2 border-ink bg-white px-4 py-[0.3em] font-mono text-[clamp(13px,1.4vw,21px)] font-bold" id="q-info"></span>
+          <span class="rounded-full bg-tint px-[1.1em] py-[0.4em] text-[clamp(13px,1.3vw,19px)] font-bold text-brand" id="q-num"></span>
+          <span class="rounded-full border border-line bg-white px-[1.1em] py-[0.4em] text-[clamp(13px,1.3vw,19px)] font-bold text-brand" id="q-info"></span>
           <span class="flex-1"></span>
-          <div class="min-w-[2.4ch] text-right font-mono text-[clamp(34px,5vw,76px)] leading-none font-bold text-ink tabular-nums" id="q-timer"><span id="q-sec"></span><small class="ml-[0.2em] text-[0.4em] text-muted">${t('q.sec')}</small></div>
+          <div class="relative size-[clamp(64px,8vw,112px)] shrink-0">
+            <svg class="size-full -rotate-90" viewBox="0 0 104 104" aria-hidden="true"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#045D60"/><stop offset="1" stop-color="#18999D"/></linearGradient></defs><circle cx="52" cy="52" r="46" fill="none" stroke="#dbe5ee" stroke-width="9"/><circle id="q-ring" cx="52" cy="52" r="46" fill="none" stroke="url(#qg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="0"/></svg>
+            <div class="absolute inset-0 grid place-items-center text-[clamp(22px,3.2vw,44px)] leading-none font-extrabold text-brand tabular-nums" id="q-timer"><span id="q-sec"></span><small class="hidden"></small></div>
+          </div>
         </div>
-        <div class="${U.tickBar} h-[clamp(16px,2.2vh,26px)] rounded-lg" id="q-tbar"><i class="block h-full origin-left bg-orange" id="q-bar"></i></div>
-        <h2 class="animate-rise self-center font-display text-[length:calc(clamp(24px,3.9vw,60px)*var(--fs))] leading-[1.12] font-bold text-balance" id="q-text"></h2>
+        <div class="${U.tickBar} h-[clamp(8px,1.2vh,14px)] rounded-full" id="q-tbar"><i class="block h-full origin-left rounded-full bg-grad" id="q-bar"></i></div>
+        <h2 class="animate-rise self-center rounded-[24px] border border-line bg-white px-[clamp(18px,3vw,48px)] py-[clamp(14px,2.4vh,36px)] font-display text-[length:calc(clamp(22px,3.5vw,54px)*var(--fs))] leading-[1.18] font-extrabold tracking-tight text-balance shadow-card" id="q-text"></h2>
         <div class="${OPTS_GRID}" id="q-opts"></div>
       </section>`;
     builtQ = -1;
@@ -1009,7 +1037,7 @@ views.q = {
     if (rev) {
       $('#q-sec').textContent = '✓';
       $('#q-timer small').hidden = true;
-      $('#q-timer').classList.remove('text-bad'); $('#q-timer').classList.add('text-ink');
+      $('#q-timer').classList.remove('text-bad'); $('#q-timer').classList.add('text-brand'); $('#q-ring').style.strokeDashoffset = '0';
       $('#q-bar').style.transform = 'scaleX(0)';
     } else {
       $('#q-timer small').hidden = false;
@@ -1037,7 +1065,7 @@ function buildOpts(q) {
   $('#q-sec-root').style.setProperty('--fs', 1);
   box.className = 'grid min-h-0 gap-3';
   if (type === 'scale') {
-    box.innerHTML = `<div class="flex items-baseline justify-center gap-[0.5em]"><span class="font-mono text-[clamp(14px,1.5vw,22px)] font-bold text-muted">${t('q.res.avg')}</span><b class="font-display text-[clamp(40px,6vw,92px)] leading-none font-bold text-orange tabular-nums" id="sc-avg">–</b></div>
+    box.innerHTML = `<div class="flex items-baseline justify-center gap-[0.5em]"><span class="font-mono text-[clamp(14px,1.5vw,22px)] font-bold text-muted">${t('q.res.avg')}</span><b class="font-display text-[clamp(40px,6vw,92px)] leading-none font-bold text-accent tabular-nums" id="sc-avg">–</b></div>
       <div class="grid h-[clamp(140px,34vh,420px)] items-end gap-[clamp(6px,1.2vw,18px)]" id="sc-cols"></div>
       <div class="flex justify-between gap-4 text-[clamp(13px,1.5vw,22px)] font-extrabold text-muted"><span id="sc-lo"></span><span id="sc-hi"></span></div>`;
     $('#sc-lo').textContent = q.lo || '';
@@ -1047,7 +1075,7 @@ function buildOpts(q) {
     for (let i = 0; i < q.max; i++) {
       const c = h('div', 'flex h-full min-w-0 flex-col items-center justify-end gap-1');
       c.append(h('span', 'sc-n font-mono text-[clamp(13px,1.6vw,24px)] font-bold tabular-nums', '0'),
-        h('i', 'sc-bar block w-full rounded-t-xl border-2 border-ink transition-[height] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] ' + U.optBg[i % 8]),
+        h('i', 'sc-bar block w-full rounded-t-xl border border-line transition-[height] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] ' + U.optBg[i % 8]),
         h('b', 'font-display text-[clamp(18px,2.6vw,40px)] font-bold', String(i + 1)));
       c.querySelector('.sc-bar').style.height = '3px';
       cols.append(c);
@@ -1111,7 +1139,7 @@ function paintResults(q, rev) {
       bx.append(h('p', 'm-0 font-mono text-[clamp(12px,1.3vw,18px)] font-bold tracking-[0.1em] text-muted uppercase', t('q.text.top')));
       const row = h('div', 'flex flex-wrap gap-2');
       S.top.forEach((x) => {
-        const c = h('span', 'inline-flex max-w-full items-center gap-2 rounded-full border-2 px-3.5 py-1 text-[clamp(14px,1.6vw,24px)] font-extrabold ' + (x.ok ? 'border-good bg-good text-white' : 'border-ink bg-white'));
+        const c = h('span', 'inline-flex max-w-full items-center gap-2 rounded-full border-2 px-3.5 py-1 text-[clamp(14px,1.6vw,24px)] font-extrabold ' + (x.ok ? 'border-good bg-good text-white' : 'border-line bg-white'));
         c.append(h('span', 'truncate', x.t), h('b', 'font-mono', String(x.n)));
         row.append(c);
       });
@@ -1146,7 +1174,7 @@ function paintResults(q, rev) {
     if (texts.length > opShown) {
       const fresh = texts.slice(0, texts.length - opShown);
       fresh.reverse().forEach((tx) => {
-        const c = h('div', 'animate-pop rounded-[14px] border-2 border-ink bg-white px-3.5 py-2.5 text-[clamp(14px,1.6vw,24px)] leading-[1.25] font-bold shadow-[0_3px_0_var(--color-ink)] [overflow-wrap:anywhere]', tx);
+        const c = h('div', 'animate-pop rounded-[14px] border border-line bg-white px-3.5 py-2.5 text-[clamp(14px,1.6vw,24px)] leading-[1.25] font-bold shadow-card [overflow-wrap:anywhere]', tx);
         bx.prepend(c);
       });
       opShown = texts.length;
@@ -1177,8 +1205,9 @@ function tick() {
     if (sec) {
       sec.textContent = Math.ceil(rem / 1000);
       $('#q-bar').style.transform = 'scaleX(' + (rem / total) + ')';
+      $('#q-ring').style.strokeDashoffset = String(289 * (1 - rem / total));
       $('#q-timer').classList.toggle('text-bad', rem < 5000);
-      $('#q-timer').classList.toggle('text-ink', rem >= 5000);
+      $('#q-timer').classList.toggle('text-brand', rem >= 5000);
     }
   }
   requestAnimationFrame(tick);
@@ -1221,9 +1250,9 @@ views.board = {
     box.style.height = `calc(var(--rh) * ${Math.max(n, 1)})`;
     const maxScore = Math.max(1, ...rows.map((r) => r.score));
     const els = rows.map((r) => {
-      const e = h('div', 'group absolute inset-x-0 top-0 flex h-[calc(var(--rh)-10px)] translate-y-[calc(var(--i)*var(--rh))] items-center overflow-hidden rounded-[14px] border-2 border-ink bg-white [transition:translate_0.95s_cubic-bezier(0.3,0.9,0.25,1),opacity_0.5s_ease] data-[top=1]:border-orange data-[top=1]:shadow-[0_0_0_2px_var(--color-orange)]');
-      const fill = h('i', 'absolute inset-y-0 left-0 w-0 bg-blue/15 transition-[width] duration-[1300ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-data-[top=1]:bg-orange/20');
-      const rk = h('span', 'relative w-[2.3em] text-center font-mono text-[clamp(18px,2.5vw,38px)] font-bold text-muted group-data-[top=1]:text-orange group-data-[top=2]:text-blue group-data-[top=3]:text-teal', String(r.prevRank));
+      const e = h('div', 'group absolute inset-x-0 top-0 flex h-[calc(var(--rh)-10px)] translate-y-[calc(var(--i)*var(--rh))] items-center overflow-hidden rounded-[14px] border border-line bg-white [transition:translate_0.95s_cubic-bezier(0.3,0.9,0.25,1),opacity_0.5s_ease] data-[top=1]:border-[#bfe3e3] data-[top=1]:bg-tint');
+      const fill = h('i', 'absolute inset-y-0 left-0 w-0 bg-accent/10 transition-[width] duration-[1300ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-data-[top=1]:bg-accent/20');
+      const rk = h('span', 'relative w-[2.3em] text-center font-mono text-[clamp(18px,2.5vw,38px)] font-bold text-muted group-data-[top=1]:text-accent group-data-[top=2]:text-brand group-data-[top=3]:text-brand', String(r.prevRank));
       const nm = h('span', 'relative min-w-0 flex-1 truncate text-[clamp(17px,2.3vw,36px)] font-extrabold', r.name);
       const dl = h('span', 'relative mr-[0.7em] translate-y-1.5 rounded-lg bg-good px-[0.5em] py-[0.1em] font-mono text-[clamp(13px,1.7vw,25px)] font-bold text-white opacity-0 transition duration-500 empty:hidden data-[on]:translate-y-0 data-[on]:opacity-100', r.score > r.prevScore ? '+' + (r.score - r.prevScore) : '');
       const sc = h('span', 'relative min-w-[3em] pr-[0.6em] text-right font-mono text-[clamp(20px,2.8vw,44px)] font-bold tabular-nums', String(r.prevScore));
@@ -1257,7 +1286,7 @@ function confetti() {
   const cv = $('#confetti');
   cv.width = innerWidth; cv.height = innerHeight;
   const ctx = cv.getContext('2d');
-  const cols = ['#f04e0f', '#2447ff', '#008f80', '#d6307f', '#0a1733', '#ffb020'];
+  const cols = ['#045D60', '#18999D', '#4F7CF0', '#8B5CF6', '#F59E0B', '#FFD76A'];
   const P = Array.from({ length: 200 }, () => ({
     x: Math.random() * cv.width, y: -20 - Math.random() * cv.height * 0.6,
     vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 4.5, s: 6 + Math.random() * 9,
@@ -1282,10 +1311,10 @@ let finalDone = false;
 views.final = {
   enter() {
     stage.innerHTML = `
-      <section class="flex h-full flex-col items-center gap-[clamp(8px,1.6vh,20px)]">
-        <h2 class="text-center font-display text-[clamp(26px,3.8vw,58px)] leading-[1.12] font-bold">${t('fn.title')}</h2>
+      <section class="relative flex h-full flex-col items-center gap-[clamp(8px,1.6vh,20px)] overflow-hidden rounded-[28px] bg-grad p-[clamp(14px,2vw,32px)] pb-0 text-white">
+        <h2 class="text-center font-display text-[clamp(26px,3.8vw,58px)] leading-[1.12] font-extrabold tracking-tight">${t('fn.title')}</h2>
         <div class="mt-auto grid w-[min(1000px,100%)] items-end gap-[clamp(8px,1.6vw,24px)]" id="fn-pod"></div>
-        <div class="grid w-[min(1000px,100%)] grid-cols-2 gap-x-[clamp(12px,2vw,28px)] gap-y-1.5 max-[820px]:grid-cols-1" id="fn-rest"></div>
+        <div class="grid w-[min(1000px,100%)] grid-cols-2 gap-x-[clamp(12px,2vw,28px)] gap-y-1.5 pb-[clamp(10px,1.6vw,24px)] max-[820px]:grid-cols-1" id="fn-rest"></div>
       </section>`;
     finalDone = false;
   },
@@ -1294,7 +1323,7 @@ views.final = {
     finalDone = true;
     const rows = S.board.rows;
     const pod = $('#fn-pod');
-    if (!rows.length) { pod.replaceWith(h('p', 'm-0 text-[clamp(15px,1.7vw,22px)] font-bold text-muted', t('fn.none'))); return; }
+    if (!rows.length) { pod.replaceWith(h('p', 'm-0 text-[clamp(15px,1.7vw,22px)] font-bold text-white', t('fn.none'))); return; }
     const top = rows.slice(0, 3);
     const order = top.length === 1 ? [0] : top.length === 2 ? [1, 0] : [1, 0, 2];
     pod.style.gridTemplateColumns = `repeat(${order.length}, minmax(0, 1fr))`;
@@ -1304,8 +1333,8 @@ views.final = {
       const c = h('div', 'group flex min-w-0 flex-col items-center justify-end text-center');
       c.append(
         h('div', 'translate-y-2 px-[0.3em] text-[clamp(16px,2.3vw,36px)] leading-[1.15] font-extrabold opacity-0 transition duration-[600ms] [overflow-wrap:anywhere] group-data-[shown]:translate-y-0 group-data-[shown]:opacity-100', r.name),
-        h('div', 'mt-[0.2em] mb-[0.4em] font-mono text-[clamp(18px,2.4vw,36px)] font-bold text-orange tabular-nums opacity-0 transition-opacity delay-150 duration-[600ms] group-data-[shown]:opacity-100', r.score + ' ' + t('pts', { n: r.score })),
-        h('div', 'grid h-0 w-full items-start justify-items-center overflow-hidden rounded-t-2xl border-[3px] border-b-0 border-ink pt-[0.1em] font-display text-[clamp(34px,6vw,96px)] font-black text-white transition-[height] duration-1000 ease-[cubic-bezier(0.2,0.9,0.2,1)] group-data-[on]:h-(--h) ' + PBLOCK[r.rank], String(r.rank)));
+        h('div', 'mt-[0.2em] mb-[0.4em] text-[clamp(18px,2.4vw,36px)] font-semibold text-white/85 tabular-nums opacity-0 transition-opacity delay-150 duration-[600ms] group-data-[shown]:opacity-100', r.score + ' ' + t('pts', { n: r.score })),
+        h('div', 'grid h-0 w-full items-start justify-items-center overflow-hidden rounded-t-2xl border border-b-0 border-white/40 pt-[0.1em] font-display text-[clamp(34px,6vw,96px)] font-extrabold text-white transition-[height] duration-1000 ease-[cubic-bezier(0.2,0.9,0.2,1)] group-data-[on]:h-(--h) ' + PBLOCK[r.rank], String(r.rank)));
       pod.append(c);
       cols[r.rank] = c;
     });
@@ -1319,9 +1348,9 @@ views.final = {
     if (cols[1]) later(confetti, REDUCED ? 0 : 3900);
     const rest = $('#fn-rest');
     rows.slice(3).forEach((r, i) => {
-      const e = h('div', 'flex min-w-0 animate-rise items-center gap-[0.7em] rounded-xl border-2 border-ink bg-white px-[0.8em] py-[0.3em] text-[clamp(13px,1.5vw,22px)] font-extrabold');
+      const e = h('div', 'flex min-w-0 animate-rise items-center gap-[0.7em] rounded-xl border border-line bg-white px-[0.8em] py-[0.3em] text-[clamp(13px,1.5vw,22px)] font-bold text-ink');
       e.style.animationDelay = ((REDUCED ? 0 : 4.4) + i * 0.12) + 's';
-      e.append(h('b', 'w-[1.8em] font-mono font-bold text-muted', String(r.rank)), h('span', 'min-w-0 flex-1 truncate', r.name), h('em', 'font-mono font-bold text-orange not-italic tabular-nums', String(r.score)));
+      e.append(h('b', 'w-[1.8em] font-mono font-bold text-muted', String(r.rank)), h('span', 'min-w-0 flex-1 truncate', r.name), h('em', 'font-mono font-bold text-accent not-italic tabular-nums', String(r.score)));
       rest.append(e);
     });
   },

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef3fa">
-<title>STEM AI Innovation</title>
+<meta name="theme-color" content="#f1f5f9">
+<title>Beyim Ustaz · Викторина</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="tailwind.css">
 </head>
 <body>
 <div class="mx-auto flex min-h-dvh max-w-[560px] flex-col gap-4 pt-[max(18px,env(safe-area-inset-top))] pr-[max(16px,env(safe-area-inset-right))] pb-[max(18px,env(safe-area-inset-bottom))] pl-[max(16px,env(safe-area-inset-left))]">
-  <div class="inline-flex items-center gap-2 font-mono text-[0.78rem] font-bold tracking-[0.1em] text-ink uppercase"><svg class="size-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#0a1733" stroke-width="1.6" stroke-linecap="round"><path d="M5 18 12 5l7 13M5 18h14"/></g><circle cx="12" cy="5" r="2.6" fill="#f04e0f"/><circle cx="5" cy="18" r="2.6" fill="#2447ff"/><circle cx="19" cy="18" r="2.6" fill="#008f80"/></svg>STEM · AI · Innovation</div>
-  <div class="flex items-center justify-between gap-3"><div id="lang-slot"></div><img id="p-logo" alt="" class="h-9 max-w-[50%] object-contain" hidden></div>
-  <div class="rounded-[10px] bg-bad px-[0.9em] py-[0.5em] text-[0.9rem] font-extrabold text-white" id="conn" hidden data-i18n="pl.conn"></div>
+  <div class="flex items-center justify-between gap-3"><img src="logo-nis.png" alt="NIS" class="h-10 w-auto"><div id="lang-slot"></div></div>
+  <div class="flex justify-center empty:hidden"><img id="p-logo" alt="" class="h-9 max-w-[60%] object-contain" hidden></div>
+  <div class="rounded-xl bg-bad px-[0.9em] py-[0.5em] text-[0.9rem] font-extrabold text-white" id="conn" hidden data-i18n="pl.conn"></div>
   <main id="screen" class="flex min-h-0 flex-1 animate-fade flex-col gap-4"></main>
 </div>
 
@@ -36,28 +36,29 @@ const U = window.UI;
 const K = {
   center: 'flex flex-1 flex-col justify-center gap-3.5',
   h1: U.h1 + ' text-[clamp(26px,8vw,38px)]',
+  pill: 'inline-flex w-fit items-center rounded-full bg-tint px-[1.1em] py-[0.45em] text-[0.8rem] font-bold text-brand',
   muted: 'm-0 font-bold text-muted',
-  kicker: 'm-0 font-mono text-[0.8rem] font-bold tracking-[0.14em] text-orange uppercase',
-  input: 'w-full rounded-[14px] border-2 border-ink bg-white px-4 py-[0.95em] text-[1.1rem] font-bold text-ink shadow-[0_3px_0_var(--color-ink)] placeholder:font-medium placeholder:text-[#8c9ab3] focus:border-blue focus:shadow-[0_3px_0_var(--color-blue)] focus:outline-none',
+  kicker: 'm-0 text-[0.8rem] font-bold tracking-[0.14em] text-accent uppercase',
+  input: 'w-full rounded-xl border-2 border-line bg-white px-4 py-[0.95em] text-[1.1rem] font-semibold text-ink shadow-card placeholder:font-medium placeholder:text-[#94a0ae] focus:border-accent focus:shadow-[0_0_0_4px_rgba(24,153,157,0.16)] focus:outline-none',
   err: U.err + ' m-0',
   form: 'grid gap-3',
   dots: 'flex gap-2',
-  dot: ['size-3 animate-dot rounded-[3px] bg-blue', 'size-3 animate-dot rounded-[3px] bg-orange [animation-delay:0.15s]', 'size-3 animate-dot rounded-[3px] bg-teal [animation-delay:0.3s]'],
-  qtop: 'flex items-center justify-between gap-2.5 font-mono font-bold',
-  timer: 'min-w-[2ch] text-right text-[2.2rem] leading-none font-bold tabular-nums',
-  tbar: U.tickBar + ' h-[18px] rounded-[7px]',
-  tfill: 'block h-full origin-left bg-orange',
-  qtext: 'my-1 font-display text-[clamp(18px,5.2vw,24px)] leading-tight font-bold [overflow-wrap:anywhere]',
+  dot: ['size-3 animate-dot rounded-full bg-accent', 'size-3 animate-dot rounded-full bg-brand [animation-delay:0.15s]', 'size-3 animate-dot rounded-full bg-c4 [animation-delay:0.3s]'],
+  qtop: 'flex items-center justify-between gap-2.5 font-bold',
+  timer: 'min-w-[2ch] text-right text-[2.2rem] leading-none font-extrabold tabular-nums',
+  tbar: U.tickBar + ' h-2 rounded-full',
+  tfill: 'block h-full origin-left rounded-full bg-grad',
+  qtext: 'rounded-[22px] border border-line bg-white p-[clamp(14px,4vw,22px)] font-display text-[clamp(18px,5.2vw,24px)] leading-tight font-extrabold tracking-tight shadow-card [overflow-wrap:anywhere]',
   status: 'm-0 min-h-[1.5em] text-center font-extrabold',
-  card: 'grid animate-pop justify-items-center gap-2.5 rounded-[20px] border-2 border-ink p-[22px] text-center shadow-[0_5px_0_var(--color-ink)]',
-  icon: 'grid size-16 place-items-center rounded-2xl font-display text-[1.8rem] font-black',
+  card: 'grid animate-pop justify-items-center gap-2.5 rounded-[24px] border border-line p-[22px] text-center shadow-card',
+  icon: 'grid size-16 place-items-center rounded-2xl font-display text-[1.8rem] font-extrabold',
   sub: 'm-0 font-bold',
-  pts: 'font-mono text-[clamp(44px,15vw,68px)] leading-none font-bold tabular-nums',
+  pts: 'text-[clamp(44px,15vw,68px)] leading-none font-bold tabular-nums',
   stats: 'grid grid-cols-2 gap-3',
-  stat: 'rounded-2xl border-2 border-ink bg-white p-3.5 text-center',
-  statB: 'block font-mono text-[1.7rem] leading-[1.2] font-bold text-blue tabular-nums',
+  stat: 'rounded-[20px] border border-line bg-white p-3.5 text-center shadow-card',
+  statB: 'block text-[1.7rem] leading-[1.2] font-extrabold text-brand tabular-nums',
   statS: 'text-[0.85rem] font-bold text-muted',
-  place: 'font-display text-[clamp(72px,28vw,140px)] leading-none font-black text-orange tabular-nums',
+  place: 'font-display text-[clamp(72px,28vw,140px)] leading-none font-extrabold text-brand tabular-nums',
 };
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -87,7 +88,7 @@ function showJoin(msg) {
   curKey = 'join';
   screen.replaceChildren();
   const c = h('div', K.center);
-  c.append(h('h1', K.h1, t('pl.joinTitle')), h('p', K.muted, t('pl.joinSub')));
+  c.append(h('span', K.pill, 'Beyim Ustaz · ' + t('brand.name')), h('h1', K.h1, t('pl.joinTitle')), h('p', K.muted, t('pl.joinSub')));
   const f = h('form', K.form);
   const a = h('input', K.input); a.id = 'first'; a.placeholder = t('pl.first'); a.autocomplete = 'given-name'; a.maxLength = 40; a.required = true;
   const b = h('input', K.input); b.id = 'last'; b.placeholder = t('pl.last'); b.autocomplete = 'family-name'; b.maxLength = 40; b.required = true;
@@ -238,8 +239,8 @@ function buildLobby() {
   screen.append(c);
 }
 
-const BTN3D = 'relative flex w-full cursor-pointer items-center text-left leading-tight font-extrabold text-ink transition duration-100 enabled:active:translate-y-[5px] enabled:active:shadow-[0_0_0_var(--color-ink)] disabled:cursor-default ' +
-  'rounded-2xl border-ink bg-white shadow-[0_5px_0_var(--color-ink)] data-[picked]:border-blue data-[picked]:bg-[#eaf0ff] data-[picked]:shadow-[0_5px_0_var(--color-blue)] data-[dim]:opacity-35 ';
+const BTN3D = 'relative flex w-full cursor-pointer items-center text-left leading-tight font-bold text-ink transition duration-150 enabled:active:scale-[0.98] disabled:cursor-default ' +
+  'rounded-[18px] border-line bg-white shadow-card data-[picked]:border-accent data-[picked]:bg-tint data-[dim]:opacity-40 ';
 
 function buildQuestion() {
   locked = false;
@@ -247,7 +248,7 @@ function buildQuestion() {
   const type = q.type || 'choice';
   const top = h('div', K.qtop);
   top.append(h('span', null, t('q.num', { x: S.qIndex + 1, n: S.total })));
-  const tm = h('span', K.timer + ' text-ink'); tm.id = 'p-sec';
+  const tm = h('span', K.timer + ' text-brand'); tm.id = 'p-sec';
   top.append(tm);
   const bar = h('div', K.tbar); const i = h('i', K.tfill); i.id = 'p-bar'; bar.append(i);
   bar.style.setProperty('--n', q.seconds <= 30 ? q.seconds : Math.round(q.seconds / 5));
@@ -392,7 +393,7 @@ function buildResult() {
     else card.append(h('p', K.sub, t('res.right', { a: q.options[S.correct] })));
   } else {
     card = h('div', K.card + ' bg-white');
-    card.append(h('div', K.icon + ' bg-blue text-white', '✓'), h('h2', H, t('res.thanks')));
+    card.append(h('div', K.icon + ' bg-grad text-white', '✓'), h('h2', H, t('res.thanks')));
     if (type === 'scale') {
       card.append(h('p', K.sub, t('res.yourAnswer', { a: (l.choice != null ? l.choice + 1 : '') })));
       if (S.avg != null) card.append(h('p', K.sub, t('res.avg', { a: String(S.avg).replace('.', ',') })));
@@ -434,7 +435,7 @@ function tick() {
       const rem = timeLeft();
       sec.textContent = Math.ceil(rem / 1000);
       sec.classList.toggle('text-bad', rem < 5000);
-      sec.classList.toggle('text-ink', rem >= 5000);
+      sec.classList.toggle('text-brand', rem >= 5000);
       $('#p-bar').style.transform = 'scaleX(' + (rem / (S.question.seconds * 1000)) + ')';
       if (rem <= 0 && !S.me.answered) paintQuestion();
     }

@@ -1,34 +1,35 @@
-/* Общие наборы классов Tailwind для экрана ведущего и телефона. */
+/* Общие наборы классов Tailwind для экрана ведущего и телефона (стиль Beyim Ustaz). */
 (function () {
 'use strict';
 
-const btnBase = 'cursor-pointer border-2 font-extrabold transition duration-100 active:translate-y-[3px] disabled:opacity-45 disabled:cursor-not-allowed';
+const btnBase = 'cursor-pointer border-2 font-bold transition duration-150 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none';
 const btnKinds = {
-  default: 'border-ink bg-white text-ink shadow-[0_3px_0_var(--color-ink)] hover:bg-[#f3f7ff] active:shadow-[0_0_0_var(--color-ink)]',
-  primary: 'border-ink bg-orange text-white shadow-[0_3px_0_var(--color-ink)] hover:bg-[#ff6326] active:shadow-[0_0_0_var(--color-ink)]',
-  danger: 'border-bad bg-white text-bad shadow-[0_3px_0_var(--color-bad)] hover:bg-[#fff3f5] active:shadow-[0_0_0_var(--color-bad)]',
-  bar: 'border-white bg-transparent text-white shadow-[0_3px_0_#000] hover:bg-white/15 active:shadow-[0_0_0_#000]',
-  barPrimary: 'border-orange bg-orange text-white shadow-[0_3px_0_#000] hover:bg-[#ff6326] active:shadow-[0_0_0_#000]',
-  barDanger: 'border-[#ff8a9a] bg-transparent text-[#ff8a9a] shadow-[0_3px_0_#000] hover:bg-white/10 active:shadow-[0_0_0_#000]',
+  default: 'border-line bg-white text-brand hover:border-accent hover:bg-tint',
+  primary: 'border-transparent bg-grad text-white shadow-btn hover:brightness-110',
+  danger: 'border-bad/40 bg-white text-bad hover:bg-[#fff3f4]',
+  bar: 'border-line bg-white text-brand hover:border-accent hover:bg-tint',
+  barPrimary: 'border-transparent bg-grad text-white shadow-btn hover:brightness-110',
+  barDanger: 'border-bad/40 bg-white text-bad hover:bg-[#fff3f4]',
 };
 const btnSizes = {
-  md: 'rounded-xl px-[1.3em] py-[0.75em] text-base',
-  sm: 'rounded-[10px] px-[0.85em] py-[0.5em] text-[0.9rem]',
-  block: 'rounded-[14px] p-4 text-[1.15rem] w-full',
+  md: 'rounded-xl px-[1.4em] py-[0.7em] text-base',
+  sm: 'rounded-xl px-[0.9em] py-[0.5em] text-[0.9rem]',
+  block: 'rounded-xl p-4 text-[1.1rem] w-full',
 };
 
 // цвета вариантов ответа A…H (полные имена классов, чтобы Tailwind их нашёл)
-const optBg = ['bg-blue', 'bg-orange', 'bg-teal', 'bg-pink', 'bg-c4', 'bg-c5', 'bg-c6', 'bg-c7'];
+const optBg = ['bg-teal', 'bg-blue', 'bg-c4', 'bg-orange', 'bg-pink', 'bg-c5', 'bg-c6', 'bg-c7'];
 
 window.UI = {
   btn(kind, size) { return [btnBase, btnKinds[kind || 'default'], btnSizes[size || 'md']].join(' '); },
   optBg,
-  field: 'rounded-xl border-2 border-line bg-white text-ink placeholder:text-[#8c9ab3] focus:border-blue focus:outline-none',
+  field: 'rounded-xl border-2 border-line bg-white text-ink placeholder:text-[#94a0ae] focus:border-accent focus:shadow-[0_0_0_4px_rgba(24,153,157,0.14)] focus:outline-none',
   fieldFull: 'w-full px-[0.9em] py-[0.7em]',
-  err: 'min-h-[1.3em] font-extrabold text-bad',
-  h1: 'font-display font-bold leading-[1.12] text-balance',
-  brand: 'inline-flex items-center gap-2 font-mono text-[0.78rem] font-bold tracking-[0.1em] whitespace-nowrap uppercase',
-  tickBar: 'ruler relative overflow-hidden border-2 border-ink bg-white',
-  letter: 'grid shrink-0 place-items-center font-display',
+  err: 'min-h-[1.3em] font-bold text-bad',
+  h1: 'font-display font-extrabold leading-[1.12] tracking-tight text-balance',
+  brand: 'inline-flex items-center gap-3 whitespace-nowrap',
+  tickBar: 'relative overflow-hidden bg-[#dbe5ee]',
+  letter: 'grid shrink-0 place-items-center font-display font-extrabold',
+  logo: 'logo-nis.png',
 };
 })();
