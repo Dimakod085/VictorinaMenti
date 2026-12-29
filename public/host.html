@@ -132,6 +132,11 @@ async function doAction(type, extra) {
   }
 }
 
+async function endGame() {
+  if (S.phase === 'question') await doAction('reveal');
+  await doAction('final');
+}
+
 function logout() {
   try { sessionStorage.removeItem('pin'); } catch (e) { /* ignore */ }
   location.reload();
@@ -341,12 +346,14 @@ function renderBar() {
     primaryFn = go;
   } else if (cur === 'q' && S.phase === 'question') {
     note.textContent = t('bar.qnote', { x: S.qIndex + 1, n: S.total });
+    confirmBtn('end', t('bar.end'), endGame, 'sm danger');
     const f = () => doAction('reveal');
     btn(t('bar.reveal'), f, 'primary', t('space'));
     primaryFn = f;
   } else if (cur === 'q') {
     note.textContent = t('bar.revealed', { x: S.qIndex + 1, n: S.total });
     btn(t('bar.excel'), downloadResults, 'sm');
+    if (!last) confirmBtn('end', t('bar.end'), endGame, 'sm danger');
     btn(t('bar.board'), () => doAction('board'), '');
     const f = () => doAction(last ? 'final' : 'next');
     btn(last ? t('bar.final') : t('bar.next'), f, 'primary', t('space'));
@@ -354,6 +361,7 @@ function renderBar() {
   } else if (cur === 'board') {
     note.textContent = t('bar.boardNote', { x: S.qIndex + 1, n: S.total });
     btn(t('bar.excel'), downloadResults, 'sm');
+    if (!last) confirmBtn('end', t('bar.end'), endGame, 'sm danger');
     const f = () => doAction(last ? 'final' : 'next');
     btn(last ? t('bar.final') : t('bar.next'), f, 'primary', t('space'));
     primaryFn = f;
@@ -463,17 +471,17 @@ views.lobby = {
   enter() {
     stage.innerHTML = `
       <section class="relative grid h-full grid-cols-[minmax(320px,0.9fr)_1.1fr] gap-[clamp(14px,2vw,28px)] max-[820px]:h-auto max-[820px]:grid-cols-1 max-[820px]:[&>div]:max-h-none">
-        <div class="min-h-0 overflow-auto rounded-3xl border border-line bg-white p-[clamp(16px,2.2vw,36px)] text-center shadow-card"><div class="flex min-h-full flex-col items-center justify-center gap-[clamp(8px,1.6vh,18px)]">
-          <h1 class="m-0 font-display text-[clamp(22px,2.6vw,36px)] leading-[1.12] font-extrabold tracking-tight">${t('lobby.title')}</h1>
-          <p class="m-0 text-[clamp(14px,1.3vw,19px)] font-medium text-muted">${t('lobby.lead')}</p>
-          <div class="aspect-square w-[min(clamp(180px,22vw,340px),36vh)] rounded-[28px] border-[3px] border-accent bg-white p-[clamp(10px,1.2vw,20px)] shadow-lift [&_svg]:block [&_svg]:size-full [&_path]:fill-brand" id="lb-qr"></div>
-          <button class="cursor-pointer rounded-[14px] bg-tint px-[1em] py-[0.45em] text-center text-[clamp(15px,1.7vw,26px)] font-extrabold break-all text-brand" id="lb-url" type="button" title="${t('lobby.urltitle')}"></button>
+        <div class="min-h-0 overflow-hidden rounded-3xl border border-line bg-white p-[clamp(10px,min(2.2vw,3vh),36px)] text-center shadow-card"><div class="flex h-full flex-col items-center justify-center gap-[clamp(4px,1.4vh,18px)]">
+          <h1 class="m-0 font-display text-[clamp(18px,min(2.6vw,4.6vh),36px)] leading-[1.12] font-extrabold tracking-tight">${t('lobby.title')}</h1>
+          <p class="m-0 text-[clamp(12px,min(1.3vw,2.6vh),19px)] font-medium text-muted">${t('lobby.lead')}</p>
+          <div class="aspect-square w-[min(clamp(120px,22vw,340px),34vh)] min-h-0 shrink rounded-[24px] border-[3px] border-accent bg-white p-[clamp(6px,min(1.2vw,1.8vh),20px)] shadow-lift [&_svg]:block [&_svg]:size-full [&_path]:fill-brand" id="lb-qr"></div>
+          <button class="cursor-pointer rounded-[14px] bg-tint px-[1em] py-[0.45em] text-center text-[clamp(13px,min(1.7vw,3.4vh),26px)] font-extrabold break-all text-brand" id="lb-url" type="button" title="${t('lobby.urltitle')}"></button>
           <p class="m-0 max-w-[30em] rounded-xl border-2 border-orange bg-[#fff8eb] px-[0.9em] py-[0.6em] text-left text-[clamp(13px,1.1vw,17px)] leading-[1.35] font-semibold text-[#7a4a00]" id="lb-warn" hidden>${t('lobby.warn')}</p>
           <p class="m-0 text-[clamp(14px,1.3vw,19px)] font-semibold text-muted" id="lb-switch" hidden>${t('lobby.switch')}</p>
         </div></div>
         <div class="flex min-h-0 min-w-0 flex-col gap-4 rounded-3xl border border-line bg-white p-[clamp(16px,2.2vw,36px)] shadow-card">
           <div class="flex items-center gap-4"><h2 class="m-0 font-display text-[clamp(22px,2.6vw,36px)] font-extrabold tracking-tight capitalize" id="lb-word"></h2><b class="rounded-full bg-grad px-[0.8em] py-[0.15em] text-[clamp(16px,1.6vw,24px)] font-extrabold text-white tabular-nums" id="lb-count">0</b></div>
-          <div class="flex min-h-0 flex-1 flex-wrap content-start gap-2.5 overflow-auto" id="lb-chips"></div>
+          <div class="flex min-h-0 flex-1 flex-wrap content-start gap-2.5 overflow-auto [scrollbar-width:none]" id="lb-chips"></div>
           <p class="m-0 text-[clamp(14px,1.5vw,20px)] font-semibold text-muted" id="lb-empty">${t('lobby.empty')}</p>
         </div>
       </section>`;
